@@ -98,5 +98,15 @@
             android:layout_marginTop="24dp"
             android:text="Submit" />
 
+        <Button
+            android:id="@+id/btn_exit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Exit"
+            android:backgroundTint="#D32F2F"
+            android:textColor="@android:color/white"/>
+
+
     </LinearLayout>
 </ScrollView>

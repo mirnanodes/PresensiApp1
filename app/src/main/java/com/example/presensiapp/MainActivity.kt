@@ -16,13 +16,13 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Set up spinner for attendance status
+        // Set up spinner status
         val attendanceStatus = arrayOf("Hadir Tepat Waktu", "Sakit", "Terlambat", "Izin")
         val adapterStatus = ArrayAdapter(this, android.R.layout.simple_spinner_item, attendanceStatus)
         adapterStatus.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.spinnerStatus.adapter = adapterStatus
 
-        // Set up button listener
+        // Submit button
         binding.btnSubmit.setOnClickListener {
             val selectedDate = Calendar.getInstance().apply {
                 timeInMillis = binding.calendarView.date
@@ -38,6 +38,12 @@ class MainActivity : AppCompatActivity() {
 
             val message = "Presensi berhasil pada $day/$month/$year, pukul $hour:$minute. Status: $status, Keterangan: $keterangan"
             Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+        }
+
+        // Exit button
+        binding.btnExit.setOnClickListener {
+            val dialog = DialogExit()
+            dialog.show(supportFragmentManager, "exitDialog")
         }
     }
 }
